@@ -46,7 +46,8 @@ a { color: var(--amber); }
 .skip { position: absolute; left: -9999px; top: 0; padding: var(--s2) var(--s4); background: var(--panel); border: 1px solid var(--border); z-index: 40; }
 .skip:focus { left: var(--s4); top: var(--s4); }
 
-.shell { max-width: 1440px; margin: 0 auto; padding: var(--s5) var(--s6) var(--s7); }
+/* index.html has no .shell wrapper — the board <main> is the shell itself */
+.shell, main#board { max-width: 1440px; margin: 0 auto; padding: var(--s5) var(--s6) var(--s7); }
 
 /* ── Header ─────────────────────────────────────────── */
 .top {
@@ -177,7 +178,10 @@ td.implied { color: var(--amber); font-weight: 600; }
 .kv span { color: var(--dim); font-size: 12px; }
 .kv b { font: 500 12.5px var(--font-num); color: var(--ink); }
 
-.model-table { border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }
+.model-table { border: 1px solid var(--border); border-radius: 8px; overflow: hidden;
+  /* keep the breakdown rows visible inside the drawer's grid: a grid item with overflow:hidden
+     collapses to its border box in Chromium, so pin the height to the content */ 
+  min-height: max-content; }
 .model-table .mrow {
   display: grid; grid-template-columns: 1fr auto; gap: var(--s3); align-items: center;
   padding: var(--s2) var(--s3); border-bottom: 1px solid var(--border); font-size: 12.5px;
@@ -206,7 +210,7 @@ td.implied { color: var(--amber); font-weight: 600; }
 .dq-list { display: flex; flex-wrap: wrap; gap: var(--s2); }
 
 @media (max-width: 900px) {
-  .shell { padding: var(--s4) var(--s4) var(--s6); }
+  .shell, main#board { padding: var(--s4) var(--s4) var(--s6); }
   .top { flex-direction: column; align-items: flex-start; }
   .model-note { grid-template-columns: 1fr; }
   .formula { text-align: left; }
